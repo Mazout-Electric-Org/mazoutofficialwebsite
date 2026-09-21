@@ -105,10 +105,10 @@ const breakdownData = [
 
 const specHighlights: Array<{ value: string; label: string }> = [
     { value: "0.9kg", label: "Self-Weight" },
-    { value: "62mm", label: "Minimum Diameter" },
-    { value: "557N.m", label: "Maximum Average Load Torque" },
+    { value: "81mm", label: "Minimum Diameter" },
+    { value: "15Nm", label: "Max Load Torque" },
     { value: "<60 arcsec", label: "Repeatability" },
-    { value: "5000+", label: "Shipping Volume" },
+    { value: "CAN", label: "Communication Protocol" },
 ];
 
 const applications: Array<{
@@ -877,8 +877,8 @@ const RoboticActuators = () => {
                                 transition={{ duration: 0.5, delay: i * 0.08 }}
                                 className="min-w-[140px] flex-1 text-center"
                             >
-                                <div className="text-3xl lg:text-4xl font-light text-red-500">{value}</div>
-                                <div className="mt-2 text-xs uppercase tracking-[0.16em] text-white/90">{label}</div>
+                                <div className="text-3xl lg:text-4xl font-bold text-emerald-500 dark:text-emerald-400">{value}</div>
+                                <div className="mt-2 text-xs uppercase tracking-[0.16em] text-foreground/70">{label}</div>
                             </motion.div>
                         ))}
                     </div>
