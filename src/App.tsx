@@ -29,6 +29,8 @@ const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 const RoboticActuators = lazy(() => import("./pages/RoboticActuators.tsx"));
 const Shop = lazy(() => import("./pages/Shop.tsx"));
 const BatteryManufacturingAutopilot = lazy(() => import("./pages/BatteryManufacturingAutopilot.tsx"));
+const EvCharm = lazy(() => import("./pages/EvCharm.tsx"));
+const EvCharmBlogs = lazy(() => import("./pages/EvCharmBlogs.tsx"));
 
 const queryClient = new QueryClient();
 
@@ -56,6 +58,8 @@ const App = () => (
               <Route path="/robotic-actuators" element={<RoboticActuators />} />
               <Route path="/shop" element={<Shop />} />
               <Route path="/battery-manufacturing-autopilot" element={<BatteryManufacturingAutopilot />} />
+              <Route path="/evcharm" element={<EvCharm />} />
+              <Route path="/evcharm-blogs" element={<EvCharmBlogs />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/cookies" element={<Cookies />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
