@@ -18,6 +18,7 @@ import EvcLayout, {
 } from "./evcharm/EvcLayout";
 import { POSTS, PostCard } from "./evcharm/posts";
 import { useScrollToHash } from "./evcharm/useScrollToHash";
+import { EVC_HOME, evcJsonLd, evcSocial } from "./evcharm/seo";
 
 import hero from "@/assets/evcharm/hero.webp";
 import serviceBuy from "@/assets/evcharm/service-buy.webp";
@@ -79,26 +80,6 @@ const QUOTES = [
   { k: "q3", n: ["n3", "Deepak"], r: ["r3", "EV dealer"], p: ["p.haryana", "Haryana"], text: "“I am able to offer quick service to my customers because of EV Charm.”" },
 ];
 
-const localBusinessJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "AutoRepair",
-  name: "EV Charm",
-  description:
-    "EV repair, refurbish, buy and sell for electric scooters in Shahdara, Delhi. A Mazout Electric venture.",
-  url: "https://mazoutelectric.com/evcharm",
-  telephone: PHONE,
-  email: EMAIL,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "C-401, 4th floor, GGSIPU East Campus",
-    addressLocality: "Shahdara, Delhi",
-    postalCode: "110032",
-    addressCountry: "IN",
-  },
-  openingHours: "Mo-Su 10:00-19:00",
-  parentOrganization: { "@type": "Organization", name: "Mazout Electric", url: "https://mazoutelectric.com" },
-  sameAs: [INSTAGRAM],
-};
 
 /* ---------- rewards (front end only — OTP + points still need a backend) ---------- */
 const Rewards = ({ L }: { L: ReturnType<typeof useEvcLang> }) => {
@@ -271,11 +252,12 @@ const EvCharm = () => {
   return (
     <EvcLayout page="home" lang={L}>
       <SEO
-        title="EV Charm by Mazout Electric – EV repair, refurbish, buy & sell in Shahdara, Delhi"
-        description="All EV parts repair and refurbish in Shahdara, Delhi. Sell your electric scooter or buy a refurbished one with warranty. Call or WhatsApp +91 8920114132."
-        path={HOME_PATH}
-        keywords="EV repair Delhi, electric scooter repair Shahdara, refurbished electric scooter, sell e-scooter, EV battery pack, EV Charm"
-        jsonLd={localBusinessJsonLd}
+        title={EVC_HOME.title}
+        description={EVC_HOME.description}
+        path={EVC_HOME.path}
+        keywords={EVC_HOME.keywords}
+        jsonLd={evcJsonLd(EVC_HOME)}
+        og={evcSocial(EVC_HOME)}
       />
 
       {/* hero */}

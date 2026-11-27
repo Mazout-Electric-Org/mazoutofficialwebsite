@@ -10,7 +10,8 @@ export type Lang = "en" | "hi";
 export const PHONE = "+918920114132";
 export const PHONE_LABEL = "+91 8920114132";
 export const EMAIL = "info@mazoutelectric.com";
-export const INSTAGRAM = "https://www.instagram.com/ev_charm/";
+import { EVC_INSTAGRAM } from "./seo";
+export const INSTAGRAM = EVC_INSTAGRAM;
 export const wa = (text?: string) =>
   `https://wa.me/918920114132${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
@@ -116,6 +117,7 @@ const EvcLayout = ({ page, lang: L, children }: { page: Page; lang: EvcLang; chi
     <div className="evc" lang={lang}>
       <Helmet>
         <link rel="icon" type="image/svg+xml" href="/evcharm-favicon.svg" />
+        <link rel="apple-touch-icon" href="/evcharm-logo.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link

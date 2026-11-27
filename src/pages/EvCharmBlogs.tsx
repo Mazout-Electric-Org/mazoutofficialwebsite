@@ -1,5 +1,6 @@
 import SEO from "@/components/SEO";
-import EvcLayout, { BLOGS_PATH, useEvcLang, wa } from "./evcharm/EvcLayout";
+import EvcLayout, { useEvcLang, wa } from "./evcharm/EvcLayout";
+import { EVC_BLOGS, evcJsonLd, evcSocial } from "./evcharm/seo";
 import { POSTS, PostCard } from "./evcharm/posts";
 import { useScrollToHash } from "./evcharm/useScrollToHash";
 
@@ -11,9 +12,12 @@ const EvCharmBlogs = () => {
   return (
     <EvcLayout page="blogs" lang={L}>
       <SEO
-        title="Blogs – EV Charm by Mazout Electric"
-        description="EV care, repair and buying guides from EV Charm, Shahdara, Delhi."
-        path={BLOGS_PATH}
+        title={EVC_BLOGS.title}
+        description={EVC_BLOGS.description}
+        path={EVC_BLOGS.path}
+        keywords={EVC_BLOGS.keywords}
+        jsonLd={evcJsonLd(EVC_BLOGS)}
+        og={evcSocial(EVC_BLOGS)}
       />
       <section className="page-head">
         <div className="wrap">
