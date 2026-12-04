@@ -17,6 +17,23 @@ export const wa = (text?: string) =>
 
 export const HOME_PATH = "/evcharm";
 export const BLOGS_PATH = "/evcharm-blogs";
+export const TRAINING_PATH = "/evcharm-delhi-electric-vehicle-training";
+
+/** Workshop / training centre location. */
+export const MAPS_URL = "https://maps.app.goo.gl/Hwpee34wUja9KEe76";
+export const MAP_EMBED =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.816633144525!2d77.3012956!3d28.6652086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfb43f8e3de13%3A0x15a10d91315a09ac!2sEV%20Charm!5e0!3m2!1sen!2sin!4v1796371388658!5m2!1sen!2sin";
+
+/** The Google Maps embed shared by the home and training pages. */
+export const MapEmbed = () => (
+  <iframe
+    title="EV Charm location on Google Maps"
+    loading="lazy"
+    referrerPolicy="strict-origin-when-cross-origin"
+    allowFullScreen
+    src={MAP_EMBED}
+  />
+);
 
 /** Language lives in ?lang=hi (English default), same as the reference design. */
 export const useEvcLang = () => {
@@ -36,7 +53,7 @@ export const useEvcLang = () => {
   /** Hindi text for `key` when Hindi is on, otherwise the English text given. */
   const t = (key: string, en: string) => (lang === "hi" && HI[key] ? HI[key] : en);
   const msg = (key: keyof (typeof MSG)["en"]) => MSG[lang][key];
-  /** Keep the chosen language when linking between the two EV Charm pages. */
+  /** Keep the chosen language when linking between EV Charm pages. */
   const withLang = (path: string, hash = "") => `${path}${lang === "hi" ? "?lang=hi" : ""}${hash}`;
 
   return { lang, setLang, t, msg, withLang };
@@ -82,9 +99,20 @@ export const CheckIcon = () => (
 export const Icon = ({ children }: { children: ReactNode }) => <svg {...stroke}>{children}</svg>;
 
 /* ---------- layout ---------- */
-type Page = "home" | "blogs";
+type Page = "home" | "blogs" | "training";
 
-const EvcLayout = ({ page, lang: L, children }: { page: Page; lang: EvcLang; children: ReactNode }) => {
+const EvcLayout = ({
+  page,
+  lang: L,
+  quickbarWa,
+  children,
+}: {
+  page: Page;
+  lang: EvcLang;
+  /** Prefilled WhatsApp message for the mobile quick bar. */
+  quickbarWa?: string;
+  children: ReactNode;
+}) => {
   const { lang, setLang, t, withLang } = L;
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -101,7 +129,7 @@ const EvcLayout = ({ page, lang: L, children }: { page: Page; lang: EvcLang; chi
     };
   }, [lang]);
 
-  // On the home page section links are plain in-page anchors; from the blogs page they go back home.
+  // On the home page section links are plain in-page anchors; from other pages they go back home.
   const section = (id: string, key: string, en: string) =>
     page === "home" ? (
       <a href={`#${id}`} onClick={() => setMenuOpen(false)}>
@@ -142,6 +170,15 @@ const EvcLayout = ({ page, lang: L, children }: { page: Page; lang: EvcLang; chi
             <ul>
               <li>{section("services", "nav.services", "Services")}</li>
               <li>{section("buy-sell", "nav.buysell", "Buy & sell")}</li>
+              <li>
+                <Link
+                  to={withLang(TRAINING_PATH)}
+                  aria-current={page === "training" ? "page" : undefined}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {t("nav.training", "Training")}
+                </Link>
+              </li>
               <li>
                 <Link
                   to={withLang(BLOGS_PATH)}
@@ -202,6 +239,9 @@ const EvcLayout = ({ page, lang: L, children }: { page: Page; lang: EvcLang; chi
               <li>{section("buy-sell", "nav.buysell", "Buy & sell")}</li>
               <li>{section("rewards", "nav.rewards", "Rewards")}</li>
               <li>
+                <Link to={withLang(TRAINING_PATH)}>{t("nav.training", "Training")}</Link>
+              </li>
+              <li>
                 <Link to={withLang(BLOGS_PATH)}>{t("nav.blog", "Blogs")}</Link>
               </li>
               <li>
@@ -225,7 +265,7 @@ const EvcLayout = ({ page, lang: L, children }: { page: Page; lang: EvcLang; chi
         <a className="btn btn-main" href={`tel:${PHONE}`}>
           {t("qb.call", "Call")}
         </a>
-        <a className="btn btn-ghost" href={wa()} target="_blank" rel="noopener noreferrer">
+        <a className="btn btn-ghost" href={wa(quickbarWa)} target="_blank" rel="noopener noreferrer">
           WhatsApp
         </a>
       </div>

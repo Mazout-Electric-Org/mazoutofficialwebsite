@@ -2,9 +2,9 @@
  * Single source of truth for EV Charm's search/social metadata.
  *
  * Used in two places, so they can never drift apart:
- *  1. At runtime by <SEO> (react-helmet-async) on /evcharm and /evcharm-blogs.
+ *  1. At runtime by <SEO> (react-helmet-async) on the EV Charm pages.
  *  2. At build time by the `evcharmStaticHead` plugin in vite.config.ts, which writes
- *     dist/evcharm.html and dist/evcharm-blogs.html with these tags baked into the raw
+ *     dist/evcharm.html, dist/evcharm-blogs.html, etc. with these tags baked into the raw
  *     HTML. Link-preview crawlers (WhatsApp, Facebook, Instagram, LinkedIn, Slack) never
  *     run JS, so without those files they'd show Mazout/Zooty's site-wide preview.
  *     Caddy's try_files already serves `{path}.html`, so /evcharm picks the file up.
@@ -29,6 +29,9 @@ export interface EvcPageMeta {
   title: string;
   description: string;
   keywords: string;
+  /** Shorter Open Graph title/description for link previews; default to title/description. */
+  ogTitle?: string;
+  ogDescription?: string;
   /** Text for the crawler-only fallback rendered inside #root before React mounts. */
   fallback: { h1: string; paragraphs: string[]; links: { href: string; label: string }[] };
 }
@@ -91,6 +94,56 @@ export const EVC_BLOGS: EvcPageMeta = {
   },
 };
 
+export const EVC_TRAINING: EvcPageMeta = {
+  path: "/evcharm-delhi-electric-vehicle-training",
+  title: "EV Repairing Course in Delhi | 6-Week Electric Scooter Technician Training | EV Charm",
+  description:
+    "Hands-on EV repairing course in East Delhi. 6 weeks, 70% practical: controller, charger, BLDC motor and battery repair. Fee ₹25,000. Free demo class. Placement assistance.",
+  ogTitle: "EV Repairing Technician Course in Delhi | EV Charm",
+  ogDescription:
+    "6-week practical course on electric scooter and e-bike repair in Shahdara, East Delhi. Book a free demo class.",
+  keywords: [
+    "EV repairing course Delhi",
+    "EV mechanic course East Delhi",
+    "electric scooter repairing course",
+    "e-bike repairing course Delhi",
+    "EV technician training",
+    "electric vehicle training Delhi",
+    "BLDC motor repair course",
+    "EV controller repair training",
+    "EV battery repair course",
+    "EV Charm training",
+  ].join(", "),
+  fallback: {
+    h1: "EV repairing course in Delhi — e-scooter technician training",
+    paragraphs: [
+      "E-Two Wheeler Repairing Technician Course: 6 weeks, classes 11 AM – 1 PM, 70% practical and 30% theory. Offer fee ₹25,000 per person, flexible payment options. Course completion certificate and placement assistance.",
+      "Three modules: basic electrical and wiring (48V system, multimeter, switches, DC-DC converter); controller and charger repair (MOSFET testing, charging faults, PCB sections); BLDC hub motor and complete fault finding.",
+      "Training centre: C-401, 4th Floor, GGSIPU East Campus, Vishwas Nagar Extension, Shahdara, Delhi 110032. Open every day, 10 AM to 7 PM. Book a free demo class on WhatsApp at +91 8920114132.",
+    ],
+    links: [
+      {
+        href: "https://wa.me/918920114132?text=Hi%20EV%20Charm%2C%20I%20want%20to%20book%20a%20free%20demo%20class%20for%20the%20EV%20repairing%20course",
+        label: "Book a free demo class on WhatsApp",
+      },
+      { href: "tel:+918920114132", label: "Call +91 8920114132" },
+      { href: "/evcharm", label: "EV Charm — EV repair, refurbish, service and spares" },
+    ],
+  },
+};
+
+/** Q&A for the training page's FAQPage schema (the visible FAQ is in EvCharmTraining.tsx). */
+export const EVC_TRAINING_FAQ: [string, string][] = [
+  ["What is the fee for the EV repairing course in Delhi?", "The current offer fee is ₹25,000 per person for the full 6-week course. Payment options are flexible."],
+  ["How long is the EV repairing technician course?", "6 weeks, with classes from 11 AM to 1 PM. 70% of the time is hands-on practical work and 30% is theory."],
+  ["Do I need prior experience in electric vehicles?", "No. The course starts from the basics of the 48V electrical system and multimeter use, then moves to controller, charger, motor and battery repair."],
+  ["Will I get a certificate?", "Yes. You get an EV Charm course completion certificate after passing the final practical assessment."],
+  ["Is placement provided after the course?", "We offer placement assistance: we help you prepare and connect you with EV workshops, dealers and fleet operators. We do not promise a guaranteed job."],
+  ["Can I attend a demo class before joining?", "Yes. Book a free demo class on WhatsApp at +91 8920114132."],
+  ["Where is the EV Charm training centre?", "C-401, 4th Floor, GGSIPU East Campus, Vishwas Nagar Extension, Shahdara, Delhi 110032. Open every day, 10 AM to 7 PM."],
+  ["Can I start my own EV repair workshop after this course?", "Yes. The course covers complete fault finding on electric two-wheelers, which is the core skill for running your own EV repair workshop."],
+];
+
 const ORG_ID = `${EVC_SITE}/evcharm#organization`;
 const BUSINESS_ID = `${EVC_SITE}/evcharm#business`;
 
@@ -146,7 +199,7 @@ const localBusiness = {
     opens: "10:00",
     closes: "19:00",
   },
-  hasMap: "https://maps.app.goo.gl/hcpVGefcQAR1qCd76",
+  hasMap: "https://maps.app.goo.gl/Hwpee34wUja9KEe76",
   knowsAbout: [
     "Electric scooter repair",
     "EV battery pack repair and refurbishment",
@@ -182,16 +235,95 @@ const webPage = (m: EvcPageMeta) => ({
   publisher: { "@id": ORG_ID },
 });
 
+const TRAINING_URL = `${EVC_SITE}${EVC_TRAINING.path}`;
+
+const course = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "@id": `${TRAINING_URL}#course`,
+  name: "E-Two Wheeler Repairing Technician Course",
+  description:
+    "6-week practical course on repairing electric scooters and e-bikes: 48V electrical system and wiring, controller and MOSFET repair, charger repair, BLDC hub motor and Hall sensor testing, battery diagnosis and complete fault finding. 70% practical, 30% theory.",
+  provider: { "@id": ORG_ID },
+  inLanguage: ["hi", "en"],
+  educationalCredentialAwarded: "Course Completion Certificate",
+  teaches: [
+    "Battery balancing",
+    "Motor dismantling",
+    "Oscilloscope use",
+    "EV wiring",
+    "48V electrical system",
+    "Multimeter testing",
+    "Controller repair",
+    "MOSFET testing",
+    "EV charger repair",
+    "BLDC hub motor repair",
+    "Hall sensor testing",
+    "EV battery diagnosis",
+    "EV fault finding",
+  ],
+  timeRequired: "P6W",
+  offers: {
+    "@type": "Offer",
+    category: "Paid",
+    price: "25000",
+    priceCurrency: "INR",
+    availability: "https://schema.org/InStock",
+    url: TRAINING_URL,
+  },
+  hasCourseInstance: {
+    "@type": "CourseInstance",
+    courseMode: "Onsite",
+    courseSchedule: { "@type": "Schedule", duration: "PT2H", repeatFrequency: "Daily", startTime: "11:00", endTime: "13:00" },
+    location: {
+      "@type": "Place",
+      name: "EV Charm Training Centre",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "C-401, 4th Floor, GGSIPU East Campus, Vishwas Nagar Extension",
+        addressLocality: "Shahdara",
+        addressRegion: "Delhi",
+        postalCode: "110032",
+        addressCountry: "IN",
+      },
+    },
+  },
+};
+
+const trainingBreadcrumb = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Mazout Electric", item: EVC_SITE },
+    { "@type": "ListItem", position: 2, name: "EV Charm", item: `${EVC_SITE}/evcharm` },
+    { "@type": "ListItem", position: 3, name: "EV Repairing Course in Delhi", item: TRAINING_URL },
+  ],
+};
+
+const trainingFaq = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: EVC_TRAINING_FAQ.map(([q, a]) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+};
+
 export const evcJsonLd = (m: EvcPageMeta) =>
-  m === EVC_HOME ? [organization, localBusiness, webPage(m)] : [organization, webPage(m)];
+  m === EVC_HOME
+    ? [organization, localBusiness, webPage(m)]
+    : m === EVC_TRAINING
+      ? [organization, course, trainingBreadcrumb, trainingFaq, webPage(m)]
+      : [organization, webPage(m)];
 
 /** Open Graph tags. No Twitter card on EV Charm pages — it isn't on X. */
 export const evcSocial = (m: EvcPageMeta) => ({
   "og:type": "website",
   "og:site_name": EVC_NAME,
   "og:locale": "en_IN",
-  "og:title": m.title,
-  "og:description": m.description,
+  "og:title": m.ogTitle ?? m.title,
+  "og:description": m.ogDescription ?? m.description,
   "og:url": `${EVC_SITE}${m.path}`,
   "og:image": EVC_OG_IMAGE,
   "og:image:secure_url": EVC_OG_IMAGE,

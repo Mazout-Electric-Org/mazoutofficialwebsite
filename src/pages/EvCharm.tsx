@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import EvcLayout, {
   BLOGS_PATH,
+  MAPS_URL,
+  MapEmbed,
+  TRAINING_PATH,
   CheckIcon,
   EMAIL,
   HOME_PATH,
@@ -47,9 +50,6 @@ const CONFIG = {
   googleReviewsUrl: "https://maps.app.goo.gl/hcpVGefcQAR1qCd76",
 };
 // ====================================================
-
-const MAP_EMBED =
-  "https://maps.google.com/maps?q=GGSIPU%20East%20Campus%2C%20Shahdara%2C%20Delhi%20110032&z=16&output=embed";
 
 const FIXES = [
   ["fix1", "Battery not charging"],
@@ -352,7 +352,7 @@ const EvCharm = () => {
             {service(serviceBattery, "Custom lithium battery packs built at EV Charm", 720, 540, "s3", "Custom battery packs", "New battery packs built for your vehicle, the range you want and your budget.",
               <a className="link" href={wa("Hi, I need a quote for a custom battery pack")} target="_blank" rel="noopener noreferrer">{t("s3.a", "Get a quote")}</a>)}
             {service(serviceTraining, "EV repair training batch with EV Charm trainers", 720, 540, "s4", "EV repair training", "Hands-on course to become an EV mechanic or start your own workshop.",
-              <a className="link" href={wa("Hi, I want to know about EV repair training")} target="_blank" rel="noopener noreferrer">{t("s4.a", "Ask about the next batch")}</a>)}
+              <Link className="link" to={withLang(TRAINING_PATH)}>{t("s4.a", "Ask about the next batch")}</Link>)}
           </div>
         </div>
       </section>
@@ -563,7 +563,7 @@ const EvCharm = () => {
                   <b>{t("ct.workshop", "Workshop")}</b>
                   <span className="val">{t("ct.addr", "C-401, 4th floor, GGSIPU East Campus, Shahdara, Delhi 110032")}</span>
                   <br />
-                  <a href={CONFIG.googleReviewsUrl} target="_blank" rel="noopener noreferrer">{t("ct.dir", "Get directions")}</a>
+                  <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">{t("ct.dir", "Get directions")}</a>
                 </div>
               </li>
               <li>
@@ -596,7 +596,7 @@ const EvCharm = () => {
             </div>
           </div>
           <div className="map">
-            <iframe title="EV Charm location on Google Maps" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={MAP_EMBED} />
+            <MapEmbed />
           </div>
         </div>
       </section>

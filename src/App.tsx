@@ -31,6 +31,7 @@ const Shop = lazy(() => import("./pages/Shop.tsx"));
 const BatteryManufacturingAutopilot = lazy(() => import("./pages/BatteryManufacturingAutopilot.tsx"));
 const EvCharm = lazy(() => import("./pages/EvCharm.tsx"));
 const EvCharmBlogs = lazy(() => import("./pages/EvCharmBlogs.tsx"));
+const EvCharmTraining = lazy(() => import("./pages/EvCharmTraining.tsx"));
 
 const queryClient = new QueryClient();
 
@@ -60,6 +61,7 @@ const App = () => (
               <Route path="/battery-manufacturing-autopilot" element={<BatteryManufacturingAutopilot />} />
               <Route path="/evcharm" element={<EvCharm />} />
               <Route path="/evcharm-blogs" element={<EvCharmBlogs />} />
+              <Route path="/evcharm-delhi-electric-vehicle-training" element={<EvCharmTraining />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/cookies" element={<Cookies />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

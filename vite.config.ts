@@ -6,6 +6,7 @@ import { componentTagger } from "lovable-tagger";
 import {
   EVC_BLOGS,
   EVC_HOME,
+  EVC_TRAINING,
   EVC_SITE,
   evcJsonLd,
   evcRobots,
@@ -17,11 +18,12 @@ const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /**
- * Writes dist/evcharm.html and dist/evcharm-blogs.html: copies of the built index.html
+ * Writes dist/evcharm.html, dist/evcharm-blogs.html and
+ * dist/evcharm-delhi-electric-vehicle-training.html: copies of the built index.html
  * whose <head> carries EV Charm's own title, description, canonical, Open Graph, favicon
  * and JSON-LD (no Twitter card, no Mazout/LinkedIn Organization), plus a plain-text
  * summary inside #root for crawlers that don't run JS. Caddy serves `{path}.html`, so
- * these are what /evcharm and /evcharm-blogs return. createRoot() replaces #root on load,
+ * these are what those EV Charm paths return. createRoot() replaces #root on load,
  * and tags marked data-rh="true" are adopted (not duplicated) by react-helmet-async.
  */
 const evcharmStaticHead = (): Plugin => {
@@ -81,7 +83,7 @@ const evcharmStaticHead = (): Plugin => {
     },
     closeBundle() {
       const base = fs.readFileSync(path.join(outDir, "index.html"), "utf8");
-      for (const m of [EVC_HOME, EVC_BLOGS]) {
+      for (const m of [EVC_HOME, EVC_BLOGS, EVC_TRAINING]) {
         fs.writeFileSync(path.join(outDir, `${m.path.slice(1)}.html`), render(base, m));
       }
     },
