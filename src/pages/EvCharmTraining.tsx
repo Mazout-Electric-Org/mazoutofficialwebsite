@@ -46,7 +46,7 @@ const GLANCE: [string, string, string][] = [
   ["gl6", "Certificate", "EV Charm course completion certificate"],
   ["gl7", "After the course", "Placement assistance"],
   ["gl8", "Next batch", "Contact us to enquire about the next batch. Seats are limited."],
-  ["gl9", "Location", "GGSIPU East Campus, Shahdara, East Delhi"],
+  ["gl9", "Location", "Paryavaran Complex, Saket, South Delhi"],
 ];
 
 type Module = { id: string; img: string; alt: string; title: string; topics: string[] };
@@ -191,7 +191,7 @@ const EvCharmTraining = () => {
         <>Yes. Book a free demo class on WhatsApp at {demoLink}.</>
       ),
     ],
-    ["fq7", "Where is the EV Charm training centre?", t("fq7.a", "C-401, 4th Floor, GGSIPU East Campus, Vishwas Nagar Extension, Shahdara, Delhi 110032. Open every day, 10 AM to 7 PM.")],
+    ["fq7", "Where is the EV Charm training centre?", t("fq7.a", "B-42, Paryavaran Complex, IGNOU Rd, Saket, New Delhi, Delhi - 110030. Open every day, 11 AM to 8 PM.")],
     ["fq8", "Can I start my own EV repair workshop after this course?", t("fq8.a", "Yes. The course covers complete fault finding on electric two-wheelers, which is the core skill for running your own EV repair workshop.")],
   ];
 
@@ -445,12 +445,12 @@ const EvCharmTraining = () => {
       <section className="soft loc" id="location">
         <div className="wrap split2">
           <div>
-            <h2>{t("lc.h2", "EV training centre in East Delhi")}</h2>
+            <h2>{t("lc.h2", "EV training centre in South Delhi")}</h2>
             <p className="addr">
-              {t("lc.addr", "C-401, 4th Floor, GGSIPU East Campus, Vishwas Nagar Extension, Shahdara, Delhi 110032")}
+              {t("lc.addr", "B-42, Paryavaran Complex, IGNOU Rd, Saket, New Delhi, Delhi - 110030")}
             </p>
             <p>
-              <span>{t("lc.open", "Open every day, 10 AM to 7 PM")}</span>
+              <span>{t("lc.open", "Open every day, 11 AM to 8 PM")}</span>
               <br />
               <a href={`tel:${PHONE}`}>{PHONE_LABEL}</a> · <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </p>
@@ -462,18 +462,18 @@ const EvCharmTraining = () => {
             <div className="loc-areas">
               <h3>{t("lc.from", "Students join us from")}</h3>
               <p className="areas">
-                {t("lc.areas", "Shahdara, Vishwas Nagar, Krishna Nagar, Laxmi Nagar, Preet Vihar, Karkardooma, Anand Vihar, Dilshad Garden, Gandhi Nagar, Mayur Vihar, Seelampur, Welcome, Yamuna Vihar, Ghaziabad, Kaushambi, Vaishali, Indirapuram and Noida.")}
+                {t("lc.areas", "South Delhi, Central Delhi, West Delhi, North Delhi, East Delhi, Dwarka, Rohini, Gurugram, Faridabad, Noida, Greater Noida, Ghaziabad and across Delhi NCR.")}
               </p>
               <p className="areas">
                 {hi ? (
                   <>
                     <strong>दिल्ली में ई-बाइक रिपेयरिंग कोर्स</strong>, <strong>अपने पास इलेक्ट्रिक स्कूटर रिपेयरिंग कोर्स</strong> या{" "}
-                    <strong>पूर्वी दिल्ली में EV मैकेनिक कोर्स</strong> ढूंढ रहे हैं? यही वह कोर्स है।
+                    <strong>दक्षिण दिल्ली में EV मैकेनिक कोर्स</strong> ढूंढ रहे हैं? यही वह कोर्स है।
                   </>
                 ) : (
                   <>
                     Looking for an <strong>e-bike repairing course in Delhi</strong>, an{" "}
-                    <strong>electric scooter repairing course near me</strong> or an <strong>EV mechanic course in East Delhi</strong>?
+                    <strong>electric scooter repairing course near me</strong> or an <strong>EV mechanic course in South Delhi</strong>?
                     This is it.
                   </>
                 )}
