@@ -42,6 +42,7 @@ import cShreyansh from "@/assets/evcharm/clients/shreyansh.webp";
 import cShubh from "@/assets/evcharm/clients/shubharambh.webp";
 import cSwift from "@/assets/evcharm/clients/swiftvolt.webp";
 import cVistar from "@/assets/evcharm/clients/vistar.webp";
+import cHussto from "@/assets/evcharm/clients/hussto.webp";
 
 // ================= EDIT THESE LINKS =================
 const CONFIG = {
@@ -72,6 +73,7 @@ const CLIENTS = [
   { name: "Shubharambh E-scooters", src: cShubh, w: 523, h: 140 },
   { name: "Swiftvolt Ventures", src: cSwift, w: 178, h: 140 },
   { name: "Vistar Tradelink", src: cVistar, w: 205, h: 140 },
+  { name: "Hussto", src: cHussto, w: 135, h: 140 },
 ];
 
 const QUOTES = [
