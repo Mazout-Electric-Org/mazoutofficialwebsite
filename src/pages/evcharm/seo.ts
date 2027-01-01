@@ -45,7 +45,7 @@ export const EVC_HOME: EvcPageMeta = {
     "EV Charm",
     "EV repair Delhi",
     "electric scooter repair",
-    "electric scooter repair Shahdara",
+    "electric scooter repair Saket",
     "EV service centre Delhi",
     "e-scooter service near me",
     "EV battery repair",
@@ -59,12 +59,12 @@ export const EVC_HOME: EvcPageMeta = {
     "Mazout Electric",
   ].join(", "),
   fallback: {
-    h1: "EV Charm — EV repair, refurbish, service and spares in Shahdara, Delhi",
+    h1: "EV Charm — EV repair, refurbish, service and spares in Saket, Delhi",
     paragraphs: [
       "Fix your electric scooter, sell it at a fair price, or buy a refurbished one with a warranty just like a new vehicle. Let's celebrate EV ownership – we're here to remove all hurdles.",
       EVC_BRAND_DESCRIPTION,
       "We repair batteries that won't charge, dropped range, scooters that won't start, motor noise and jerks, controller and wiring faults, chargers, brakes, tyres and lights — and stock EV spares.",
-      "Visit us at C-401, 4th floor, GGSIPU East Campus, Shahdara, Delhi 110032. Open every day, 10 am – 7 pm. Call or WhatsApp +91 8920114132.",
+      "Visit us at B-42, Paryavaran Complex, IGNOU Rd, Saket, New Delhi, Delhi 110030. Open every day, 11 am – 8 pm. Call or WhatsApp +91 8920114132.",
     ],
     links: [
       { href: "https://wa.me/918920114132", label: "WhatsApp EV Charm" },
@@ -79,13 +79,13 @@ export const EVC_BLOGS: EvcPageMeta = {
   path: "/evcharm-blogs",
   title: "Blogs – EV Charm by Mazout Electric | EV care, repair and buying guides",
   description:
-    "Simple, practical reads from EV Charm, Shahdara, Delhi on caring for, repairing, buying and selling electric scooters.",
+    "Simple, practical reads from EV Charm, Saket, Delhi on caring for, repairing, buying and selling electric scooters.",
   keywords:
     "EV Charm blog, electric scooter maintenance tips, EV battery care, buy used electric scooter, sell electric scooter, EV repair guide",
   fallback: {
     h1: "EV Charm blogs",
     paragraphs: [
-      "Simple, practical reads on caring for, repairing, buying and selling electric scooters, from the EV Charm workshop in Shahdara, Delhi.",
+      "Simple, practical reads on caring for, repairing, buying and selling electric scooters, from the EV Charm workshop in Saket, Delhi.",
     ],
     links: [
       { href: "/evcharm", label: "EV Charm — EV repair, refurbish, service and spares" },
@@ -98,13 +98,13 @@ export const EVC_TRAINING: EvcPageMeta = {
   path: "/evcharm-delhi-electric-vehicle-training",
   title: "EV Repairing Course in Delhi | 6-Week Electric Scooter Technician Training | EV Charm",
   description:
-    "Hands-on EV repairing course in East Delhi. 6 weeks, 70% practical: controller, charger, BLDC motor and battery repair. Fee ₹25,000. Free demo class. Placement assistance.",
+    "Hands-on EV repairing course in South Delhi. 6 weeks, 70% practical: controller, charger, BLDC motor and battery repair. Fee ₹25,000. Free demo class. Placement assistance.",
   ogTitle: "EV Repairing Technician Course in Delhi | EV Charm",
   ogDescription:
-    "6-week practical course on electric scooter and e-bike repair in Shahdara, East Delhi. Book a free demo class.",
+    "6-week practical course on electric scooter and e-bike repair in Saket, South Delhi. Book a free demo class.",
   keywords: [
     "EV repairing course Delhi",
-    "EV mechanic course East Delhi",
+    "EV mechanic course South Delhi",
     "electric scooter repairing course",
     "e-bike repairing course Delhi",
     "EV technician training",
@@ -119,7 +119,7 @@ export const EVC_TRAINING: EvcPageMeta = {
     paragraphs: [
       "E-Two Wheeler Repairing Technician Course: 6 weeks, classes 11 AM – 1 PM, 70% practical and 30% theory. Offer fee ₹25,000 per person, flexible payment options. Course completion certificate and placement assistance.",
       "Three modules: basic electrical and wiring (48V system, multimeter, switches, DC-DC converter); controller and charger repair (MOSFET testing, charging faults, PCB sections); BLDC hub motor and complete fault finding.",
-      "Training centre: C-401, 4th Floor, GGSIPU East Campus, Vishwas Nagar Extension, Shahdara, Delhi 110032. Open every day, 10 AM to 7 PM. Book a free demo class on WhatsApp at +91 8920114132.",
+      "Training centre: B-42, Paryavaran Complex, IGNOU Rd, Saket, New Delhi, Delhi 110030. Open every day, 11 AM to 8 PM. Book a free demo class on WhatsApp at +91 8920114132.",
     ],
     links: [
       {
@@ -140,7 +140,7 @@ export const EVC_TRAINING_FAQ: [string, string][] = [
   ["Will I get a certificate?", "Yes. You get an EV Charm course completion certificate after passing the final practical assessment."],
   ["Is placement provided after the course?", "We offer placement assistance: we help you prepare and connect you with EV workshops, dealers and fleet operators. We do not promise a guaranteed job."],
   ["Can I attend a demo class before joining?", "Yes. Book a free demo class on WhatsApp at +91 8920114132."],
-  ["Where is the EV Charm training centre?", "C-401, 4th Floor, GGSIPU East Campus, Vishwas Nagar Extension, Shahdara, Delhi 110032. Open every day, 10 AM to 7 PM."],
+  ["Where is the EV Charm training centre?", "B-42, Paryavaran Complex, IGNOU Rd, Saket, New Delhi, Delhi 110030. Open every day, 11 AM to 8 PM."],
   ["Can I start my own EV repair workshop after this course?", "Yes. The course covers complete fault finding on electric two-wheelers, which is the core skill for running your own EV repair workshop."],
 ];
 
@@ -175,7 +175,7 @@ const localBusiness = {
   "@type": "AutoRepair",
   "@id": BUSINESS_ID,
   name: EVC_NAME,
-  description: `${EVC_BRAND_DESCRIPTION} EV repair, refurbish, service and spares for electric scooters in Shahdara, Delhi.`,
+  description: `${EVC_BRAND_DESCRIPTION} EV repair, refurbish, service and spares for electric scooters in Saket, Delhi.`,
   url: `${EVC_SITE}/evcharm`,
   logo: EVC_LOGO,
   image: [EVC_OG_IMAGE, EVC_LOGO],
@@ -183,10 +183,10 @@ const localBusiness = {
   email: EVC_EMAIL,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "C-401, 4th floor, GGSIPU East Campus",
-    addressLocality: "Shahdara",
+    streetAddress: "B-42, Paryavaran Complex, IGNOU Rd",
+    addressLocality: "Saket",
     addressRegion: "Delhi",
-    postalCode: "110032",
+    postalCode: "110030",
     addressCountry: "IN",
   },
   areaServed: [
@@ -196,10 +196,10 @@ const localBusiness = {
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    opens: "10:00",
-    closes: "19:00",
+    opens: "11:00",
+    closes: "20:00",
   },
-  hasMap: "https://maps.app.goo.gl/Hwpee34wUja9KEe76",
+  hasMap: "https://maps.app.goo.gl/W5CyXzYfiYaKxPgFA",
   knowsAbout: [
     "Electric scooter repair",
     "EV battery pack repair and refurbishment",
@@ -280,10 +280,10 @@ const course = {
       name: "EV Charm Training Centre",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "C-401, 4th Floor, GGSIPU East Campus, Vishwas Nagar Extension",
-        addressLocality: "Shahdara",
+        streetAddress: "B-42, Paryavaran Complex, IGNOU Rd",
+        addressLocality: "Saket",
         addressRegion: "Delhi",
-        postalCode: "110032",
+        postalCode: "110030",
         addressCountry: "IN",
       },
     },

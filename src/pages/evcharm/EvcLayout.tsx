@@ -20,9 +20,9 @@ export const BLOGS_PATH = "/evcharm-blogs";
 export const TRAINING_PATH = "/evcharm-delhi-electric-vehicle-training";
 
 /** Workshop / training centre location. */
-export const MAPS_URL = "https://maps.app.goo.gl/Hwpee34wUja9KEe76";
+export const MAPS_URL = "https://maps.app.goo.gl/W5CyXzYfiYaKxPgFA";
 export const MAP_EMBED =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.816633144525!2d77.3012956!3d28.6652086!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfb43f8e3de13%3A0x15a10d91315a09ac!2sEV%20Charm!5e0!3m2!1sen!2sin!4v1796371388658!5m2!1sen!2sin";
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d599.8435007930412!2d77.2030538383324!3d28.516265447892092!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce1e4f9688439%3A0xcc7a44c1b9919270!2sB42%2C%20Gali%20Number%202%2C%20B%20Lane%2C%20Block%20D%2C%20Paryavaran%20Complex%2C%20Sainik%20Farm%2C%20New%20Delhi%2C%20Delhi%20110030!5e0!3m2!1sen!2sin!4v1798798977427!5m2!1sen!2sin";
 
 /** The Google Maps embed shared by the home and training pages. */
 export const MapEmbed = () => (

@@ -31,8 +31,8 @@ import serviceTraining from "@/assets/evcharm/service-training.webp";
 import wsShelves from "@/assets/evcharm/workshop-shelves.webp";
 import wsLed from "@/assets/evcharm/workshop-led.webp";
 import wsAxle from "@/assets/evcharm/workshop-axle.webp";
-import wsCells from "@/assets/evcharm/workshop-cells.webp";
 import wsScooter from "@/assets/evcharm/workshop-scooter.webp";
+import wsShopfront from "@/assets/evcharm/workshop-shopfront.webp";
 import cDevang from "@/assets/evcharm/clients/devang-solaar.webp";
 import cEme from "@/assets/evcharm/clients/eme-school.webp";
 import cEco from "@/assets/evcharm/clients/ecoconnect.webp";
@@ -285,7 +285,7 @@ const EvCharm = () => {
               {[
                 ["fact1", "All brands of e-scooters"],
                 ["fact2", "Transparent pricing"],
-                ["fact3", "Shahdara, Delhi"],
+                ["fact3", "Saket, Delhi"],
               ].map(([k, en]) => (
                 <li key={k}>
                   <CheckIcon />
@@ -539,11 +539,11 @@ const EvCharm = () => {
             <h2>{t("ph.h2", "Inside our workshop")}</h2>
           </div>
           <div className="gallery">
-            <figure className="tall"><img src={wsShelves} alt="Shelves of EV motors, wheels, spares and test equipment" width={760} height={906} loading="lazy" decoding="async" /></figure>
-            <figure><img src={wsLed} alt="EV Charm logo on an LED display panel" width={720} height={501} loading="lazy" decoding="async" /></figure>
-            <figure><img src={wsAxle} alt="Rear axle and hub motor of a custom electric vehicle" width={720} height={478} loading="lazy" decoding="async" /></figure>
-            <figure><img src={wsCells} alt="Lithium cell pack being assembled" width={720} height={478} loading="lazy" decoding="async" /></figure>
-            <figure><img src={wsScooter} alt="Refurbished electric scooter ready for its owner" width={720} height={395} loading="lazy" decoding="async" /></figure>
+            <figure className="g-shop"><img src={wsShopfront} alt="EV Charm shop front at Paryavaran Complex, Saket" width={760} height={1093} loading="lazy" decoding="async" /></figure>
+            <figure className="g-led"><img src={wsLed} alt="EV Charm logo on an LED display panel" width={720} height={501} loading="lazy" decoding="async" /></figure>
+            <figure className="g-motor"><img src={wsAxle} alt="Rear axle and hub motor of a custom electric vehicle" width={720} height={478} loading="lazy" decoding="async" /></figure>
+            <figure className="g-after"><img src={wsScooter} alt="Refurbished electric scooter ready for its owner" width={720} height={395} loading="lazy" decoding="async" /></figure>
+            <figure className="g-shelf"><img src={wsShelves} alt="Shelves of EV motors, wheels, spares and test equipment" width={760} height={906} loading="lazy" decoding="async" /></figure>
           </div>
         </div>
       </section>
@@ -561,7 +561,7 @@ const EvCharm = () => {
                 <Icon><path d="M12 21s-7-6.1-7-12a7 7 0 0 1 14 0c0 5.9-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></Icon>
                 <div>
                   <b>{t("ct.workshop", "Workshop")}</b>
-                  <span className="val">{t("ct.addr", "C-401, 4th floor, GGSIPU East Campus, Shahdara, Delhi 110032")}</span>
+                  <span className="val">{t("ct.addr", "B-42, Paryavaran Complex, IGNOU Rd, Saket, New Delhi, Delhi - 110030")}</span>
                   <br />
                   <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">{t("ct.dir", "Get directions")}</a>
                 </div>
@@ -585,7 +585,7 @@ const EvCharm = () => {
                 <div>
                   <b>{t("ct.hours", "Opening hours")}</b>
                   <span className="val">
-                    {t("ct.days", "Mon – Sun")}, {t("ct.time", "10 AM – 7 PM")}
+                    {t("ct.days", "Mon – Sun")}, {t("ct.time", "11 AM – 8 PM")}
                   </span>
                 </div>
               </li>
